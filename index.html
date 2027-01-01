@@ -1,242 +1,363 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>Attacker Cyber Online</title>
-<style>
-:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263751;--cyan:#28d7e5;--blue:#4c7dff;--muted:#91a3bd;--white:#eef5ff;--green:#35d49a;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#14284a 0,transparent 38%),var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(120deg,#167caa,#465dce);color:white;font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}.ghost{background:#1b2b43;border:1px solid var(--line)}.danger{background:#8c2940}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0 18px}.brand{font-weight:900;letter-spacing:.5px;font-size:19px}.brand span{color:var(--cyan)}.status{font-size:12px;color:var(--green)}.auth{max-width:440px;margin:8vh auto;background:#101a2beF;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 70px #0008}.auth h1{margin:0 0 5px;font-size:25px}.field{display:block;width:100%;margin:9px 0 14px;padding:13px;border-radius:10px;border:1px solid var(--line);background:#091321;color:white;outline:none}.field:focus{border-color:var(--cyan)}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.google-btn{width:100%;margin-top:10px;background:#eef5ff;color:#080d18;display:flex;align-items:center;justify-content:center;gap:8px}.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0 4px}.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}.layout{display:grid;grid-template-columns:260px 1fr;gap:16px;margin-top:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}.panel h3{margin:0 0 12px}.user{display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;cursor:pointer}.user:hover,.user.active{background:var(--panel2)}.avatar{width:39px;height:39px;border-radius:50%;object-fit:cover;background:#203a58;display:grid;place-items:center;font-weight:800;flex:none}.user .meta{min-width:0}.user .meta b{display:block;overflow:hidden;text-overflow:ellipsis}.chathead{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}.messages{height:48vh;min-height:300px;overflow:auto;padding:15px 2px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:78%;padding:10px 13px;border-radius:14px;background:#1a2b43;align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:#155b75}.bubble img{max-width:100%;max-height:230px;border-radius:9px;display:block}.compose{display:flex;gap:8px}.compose input{flex:1;min-width:0}.feed{display:grid;gap:13px}.post{background:#101a2b;border:1px solid var(--line);border-radius:15px;padding:14px}.posthead{display:flex;align-items:center;gap:9px}.post img.media{width:100%;max-height:380px;object-fit:contain;background:#07101d;border-radius:10px;margin-top:10px}.post-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.post-actions button{padding:8px 11px}.comment{padding:8px 0;border-top:1px solid #23344a}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.section{margin:18px 0}.notice{padding:11px;border:1px solid #735c2a;background:#332913;border-radius:10px;color:#ffe3a0;margin:12px 0}.ok{color:var(--green)}.admin{color:#ffd166;border:1px solid #8c6b28;border-radius:20px;padding:2px 7px;font-size:10px}.bottom{margin:20px 0;color:var(--muted);font-size:12px;text-align:center}a{color:var(--cyan)}@media(max-width:700px){.layout{grid-template-columns:1fr}.messages{height:42vh}.wrap{padding:12px}.top{align-items:flex-start}.bubble{max-width:88%}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cyber Chat</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, Arial, sans-serif; }
+    body { margin: 0; background: #0b1120; color: #e2e8f0; height: 100vh; display: flex; flex-direction: column; }
+    header { background: #111827; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f2937; gap: 10px; }
+    button { cursor: pointer; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 600; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-google { background: #fff; color: #0f172a; }
+    .btn-ghost { background: #1f2937; color: #e2e8f0; }
+    .btn-small { padding: 6px 10px; font-size: 12px; }
+    input, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; }
+    #authScreen { flex: 1; display: grid; place-items: center; padding: 20px; }
+    .auth-card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 24px; max-width: 380px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .tabs { display: flex; gap: 6px; }
+    .tabs button { flex: 1; }
+    #appScreen { flex: 1; display: none; grid-template-columns: 260px 1fr; min-height: 0; }
+    aside { background: #111827; border-right: 1px solid #1f2937; padding: 12px; overflow-y: auto; }
+    .nav-item { padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .nav-item:hover, .nav-item.active { background: #1e293b; }
+    .nav-item img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: #334155; }
+    main { display: flex; flex-direction: column; min-height: 0; }
+    .view { display: none; flex: 1; flex-direction: column; min-height: 0; }
+    .view.active { display: flex; }
+    .view-header { padding: 12px 16px; border-bottom: 1px solid #1f2937; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    #messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 75%; padding: 10px 12px; border-radius: 12px; background: #1e293b; }
+    .msg.me { align-self: flex-end; background: #2563eb; }
+    .meta { font-size: 11px; opacity: 0.8; margin-bottom: 4px; }
+    #sendForm { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #1f2937; background: #111827; }
+    #postsWrap { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .post-box { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .post-card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 14px; }
+    .post-card img { max-width: 100%; border-radius: 10px; margin-top: 10px; max-height: 360px; object-fit: cover; }
+    .err { color: #f87171; font-size: 13px; min-height: 18px; }
+    @media (max-width: 760px) {
+      #appScreen { grid-template-columns: 1fr; grid-template-rows: 170px 1fr; }
+      aside { border-right: none; border-bottom: 1px solid #1f2937; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
- <header class="top"><div class="brand">⚡ ATTACKER <span>CYBER ONLINE</span><div class="small muted">Chat • Community • Updates</div></div><div><div id="connection" class="status">Menghubungkan…</div><button id="logout" class="ghost hidden">Keluar</button></div></header>
- <section id="auth" class="auth">
-  <h1>Selamat datang</h1><p class="muted">Daftar atau masuk menggunakan username dan password, atau akun Google.</p>
-  <div class="tabs"><button id="loginTab">Masuk</button><button id="registerTab" class="ghost">Daftar</button></div>
-  <form id="authForm">
-   <label>Username</label><input class="field" id="username" autocomplete="username" minlength="3" maxlength="24" required placeholder="Masukkan username">
-   <label>Password</label><input class="field" id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Minimal 6 karakter">
-   <button id="authSubmit" type="submit" style="width:100%">Masuk</button>
-  </form>
-  <div class="divider">atau</div>
-  <button id="googleLoginBtn" type="button" class="google-btn"><span>G</span> Masuk dengan Google</button>
-  <p id="authMsg" class="small muted"></p>
-  <div class="notice small">Gunakan password yang kuat dan jangan bagikan kepada siapa pun. Akun admin harus diberi hak admin melalui Firebase Admin SDK; status admin tidak ditentukan dari username.</div>
- </section>
- <main id="app" class="hidden">
-  <div class="row section"><div><b id="welcome">Halo!</b> <span id="roleBadge"></span><div class="small muted">Temukan anggota dan mulai mengobrol.</div></div><button class="ghost" id="profileBtn">Edit profil</button><a href="https://wa.me/6285797139685?text=Halo%20Admin" target="_blank" rel="noopener"><button type="button">☏ Chat Admin</button></a></div>
-  <div class="layout">
-   <aside class="panel"><h3>Anggota online/terdaftar</h3><input id="userSearch" class="field" placeholder="Cari username…"><div id="usersList" class="muted small">Memuat anggota…</div></aside>
-   <section class="panel">
-    <div class="chathead"><div class="avatar" id="chatAvatar">?</div><div><b id="chatTitle">Pilih anggota</b><div class="small muted" id="chatSub">Chat pribadi</div></div></div>
-    <div id="messages" class="messages"><div class="muted">Pilih anggota di daftar untuk mulai chat.</div></div>
-    <form id="chatForm" class="compose"><input id="chatText" class="field" style="margin:0" placeholder="Tulis pesan…" maxlength="2000"><button>Kirim</button></form>
-    <div class="row" style="margin-top:8px"><label class="small muted">Kirim foto <input id="chatPhoto" type="file" accept="image/*"></label></div>
-   </section>
-  </div>
-  <section class="section panel"><h3>Profil saya</h3><div class="row"><div style="flex:0 0 52px"><div id="myAvatarFallback" class="avatar">?</div><img id="myPhoto" class="avatar hidden" alt="Foto profil"></div><div><b id="myName"></b><div id="myFollowers" class="small muted">0 followers</div></div><label class="small">Ganti foto profil <input id="profilePhoto" type="file" accept="image/*"></label></div></section>
-  <section class="section panel"><h3>Postingan komunitas</h3><div id="adminComposer" class="hidden"><textarea id="postText" class="field" rows="3" placeholder="Tulis pengumuman atau postingan…"></textarea><label class="small muted">Foto (opsional) <input id="postPhoto" type="file" accept="image/*"></label><button id="publish">Posting</button><p class="small muted">Hanya admin dengan klaim admin yang dapat membuat postingan dan mengatur angka like/followers.</p></div><div id="feed" class="feed"><p class="muted">Memuat postingan…</p></div></section>
- </main>
- <div class="bottom">Attacker Cyber Online • Gunakan layanan dengan bijak.</div>
-</div>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAo1S44paWkU50hfvBevG0m1FLC5E7qhLs",
-  authDomain: "hello-cyber-chat.firebaseapp.com",
-  databaseURL: "https://hello-cyber-chat-default-rtdb.firebaseio.com",
-  projectId: "hello-cyber-chat",
-  storageBucket: "hello-cyber-chat.firebasestorage.app",
-  messagingSenderId: "978265053886",
-  appId: "1:978265053886:web:34529b646f965d3b2c1cef",
-  measurementId: "G-XG5P0MNSTC"
-};
-const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith("ISI_"));
-let auth, db, storage, me=null, isAdmin=false, chatWith=null, chatRef=null, usersRef=null, postsRef=null, usersCache={};
-const commentRefs = new Map();
-let mode="login";
-const $=id=>document.getElementById(id);
-const say=(id,msg)=>$(id).textContent=msg;
-function setMode(m){mode=m;$("loginTab").classList.toggle("ghost",m!=="login");$("registerTab").classList.toggle("ghost",m!=="register");$("authSubmit").textContent=m==="login"?"Masuk":"Buat akun";$("password").autocomplete=m==="login"?"current-password":"new-password";say("authMsg","");}
-$("loginTab").onclick=()=>setMode("login");$("registerTab").onclick=()=>setMode("register");
-function emailFor(u){return u.toLowerCase().replace(/[^a-z0-9._-]/g,"")+"@attacker-cyber-online.invalid";}
-function safe(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function roomId(a,b){return [a,b].sort().join("__");}
-function avatarHtml(url,name){return url?`<img class="avatar" src="${safe(url)}" alt="">`:`<div class="avatar">${safe((name||"?").slice(0,1).toUpperCase())}</div>`;}
-function err(e){
-  const code = e && e.code ? e.code : "";
-  if(code==="auth/email-already-in-use") return "Username sudah terdaftar.";
-  if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found") return "Username atau password salah.";
-  if(code==="auth/unauthorized-domain") return "Domain belum diizinkan di Firebase Authentication.";
-  return e&&e.message?e.message:"Terjadi kesalahan.";
-}
-function cleanupListeners(){
-  if(chatRef){chatRef.off();chatRef=null;}
-  if(usersRef){usersRef.off();usersRef=null;}
-  if(postsRef){postsRef.off();postsRef=null;}
-  commentRefs.forEach(ref=>ref.off());
-  commentRefs.clear();
-  chatWith=null;
-  usersCache={};
-}
+  <header>
+    <strong>Cyber Chat</strong>
+    <div id="userBar" style="display:none; gap:8px; align-items:center;">
+      <span id="meText" style="font-size:13px;"></span>
+      <button class="btn-ghost btn-small" id="logoutBtn">Keluar</button>
+    </div>
+  </header>
 
-if(configured){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.database();storage=firebase.storage();$("connection").textContent="Firebase siap";$("connection").className="status ok";}
-else {$("connection").textContent="Isi konfigurasi Firebase";$("connection").style.color="#ffd166";say("authMsg","HTML siap. Isi firebaseConfig terlebih dahulu agar daftar, login, chat, dan upload berfungsi.");}
+  <section id="authScreen">
+    <div class="auth-card">
+      <h2 style="margin:0;">Masuk / Daftar</h2>
+      <button class="btn-google" id="googleBtn">Lanjut dengan Google</button>
+      <div class="tabs">
+        <button class="btn-primary" id="tabLogin" type="button">Login</button>
+        <button class="btn-ghost" id="tabRegister" type="button">Daftar</button>
+      </div>
+      <form id="emailAuthForm" style="display:flex; flex-direction:column; gap:10px;">
+        <input id="nameInput" placeholder="Nama panggilan (saat daftar)" style="display:none;" />
+        <input id="emailInput" type="email" placeholder="Email" required />
+        <input id="passInput" type="password" placeholder="Password (min. 6 karakter)" required />
+        <button class="btn-primary" id="emailSubmitBtn" type="submit">Login</button>
+      </form>
+      <div class="err" id="authErr"></div>
+    </div>
+  </section>
 
-async function ensureUserProfile(user){
-  const ref = db.ref("users/"+user.uid);
-  const snap = await ref.once("value");
-  if(snap.exists()) return;
-  const rawName = user.displayName || (user.email ? user.email.split("@")[0] : "Anggota");
-  const cleanName = String(rawName).replace(/[^a-zA-Z0-9_.-]/g,"").slice(0,24) || ("User_"+user.uid.slice(0,5));
-  await ref.set({
-    username: cleanName,
-    photo: user.photoURL || "",
-    provider: "google",
-    createdAt: firebase.database.ServerValue.TIMESTAMP,
-    followers: 0
-  });
-}
+  <section id="appScreen">
+    <aside>
+      <div class="nav-item active" data-view="chat" data-room="global" data-title="Chat Umum">
+        <strong># Chat Umum</strong>
+      </div>
+      <div class="nav-item" data-view="posts">
+        <strong># Postingan</strong>
+      </div>
+      <div style="font-size:12px; color:#94a3b8; margin:12px 6px 6px;">Chat Orang (DM)</div>
+      <div id="userList"></div>
+    </aside>
 
-$("authForm").onsubmit=async e=>{
-  e.preventDefault();
-  if(!configured)return say("authMsg","Konfigurasi Firebase belum diisi.");
-  let u=$("username").value.trim(),p=$("password").value;
-  if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(u))return say("authMsg","Username 3–24 karakter: huruf, angka, titik, _ atau -.");
-  if(p.length<6)return say("authMsg","Password minimal 6 karakter.");
-  $("authSubmit").disabled=true;say("authMsg","Memproses…");
-  try{
-    let credential;
-    if(mode==="register"){
-      const key = u.toLowerCase();
-      const existing = await db.ref("usernames/"+key).once("value");
-      if(existing.exists()) throw {code:"auth/email-already-in-use"};
-      credential=await auth.createUserWithEmailAndPassword(emailFor(u),p);
-      await db.ref("usernames/"+key).set(credential.user.uid);
-      await db.ref("users/"+credential.user.uid).set({username:u,photo:"",createdAt:firebase.database.ServerValue.TIMESTAMP,followers:0});
-    }else{
-      credential=await auth.signInWithEmailAndPassword(emailFor(u),p);
+    <main>
+      <div class="view active" id="chatView">
+        <div class="view-header"><span id="chatTitle">Chat Umum</span></div>
+        <div id="messages"></div>
+        <form id="sendForm">
+          <input id="msgInput" placeholder="Tulis pesan..." autocomplete="off" required />
+          <button class="btn-primary" type="submit">Kirim</button>
+        </form>
+      </div>
+
+      <div class="view" id="postsView">
+        <div class="view-header"><span>Postingan</span></div>
+        <div id="postsWrap">
+          <form class="post-box" id="postForm">
+            <textarea id="postText" rows="3" placeholder="Tulis postingan..." required></textarea>
+            <input id="postImageUrl" placeholder="URL gambar (opsional, mis. https://...)" />
+            <button class="btn-primary" type="submit">Posting</button>
+          </form>
+          <div id="postsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAo1S44paWkU50hfvBevG0m1FLC5E7qhLs",
+      authDomain: "hello-cyber-chat.firebaseapp.com",
+      databaseURL: "https://hello-cyber-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "hello-cyber-chat",
+      storageBucket: "hello-cyber-chat.firebasestorage.app",
+      messagingSenderId: "978265053886",
+      appId: "1:978265053886:web:34529b646f965d3b2c1cef",
+      measurementId: "G-XG5P0MNSTC"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    let me = null;
+    let mode = "login";
+    let activeRoom = "global";
+    let unsubUsers = null;
+    let unsubMsgs = null;
+    let unsubPosts = null;
+
+    const authScreen = document.getElementById("authScreen");
+    const appScreen = document.getElementById("appScreen");
+    const userBar = document.getElementById("userBar");
+    const authErr = document.getElementById("authErr");
+    const nameInput = document.getElementById("nameInput");
+    const emailSubmitBtn = document.getElementById("emailSubmitBtn");
+
+    function setMode(next) {
+      mode = next;
+      nameInput.style.display = next === "register" ? "block" : "none";
+      emailSubmitBtn.textContent = next === "register" ? "Daftar" : "Login";
+      document.getElementById("tabLogin").className = next === "login" ? "btn-primary" : "btn-ghost";
+      document.getElementById("tabRegister").className = next === "register" ? "btn-primary" : "btn-ghost";
+      authErr.textContent = "";
     }
-  }catch(ex){say("authMsg",err(ex));}finally{$("authSubmit").disabled=false;}
-};
 
-$("googleLoginBtn").onclick=async()=>{
-  if(!configured)return say("authMsg","Konfigurasi Firebase belum diisi.");
-  $("googleLoginBtn").disabled=true;
-  say("authMsg","Membuka login Google…");
-  const provider=new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
-  try{
-    const res=await auth.signInWithPopup(provider);
-    if(res.user) await ensureUserProfile(res.user);
-  }catch(ex){
-    if(ex && (ex.code==="auth/popup-blocked" || ex.code==="auth/operation-not-supported-in-this-environment")){
-      await auth.signInWithRedirect(provider);
-      return;
+    document.getElementById("tabLogin").onclick = () => setMode("login");
+    document.getElementById("tabRegister").onclick = () => setMode("register");
+
+    document.getElementById("googleBtn").onclick = async () => {
+      authErr.textContent = "";
+      try {
+        await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      } catch (e) {
+        authErr.textContent = e.message;
+      }
+    };
+
+    document.getElementById("emailAuthForm").onsubmit = async (e) => {
+      e.preventDefault();
+      authErr.textContent = "";
+      const email = document.getElementById("emailInput").value.trim();
+      const pass = document.getElementById("passInput").value;
+      try {
+        if (mode === "register") {
+          const cred = await auth.createUserWithEmailAndPassword(email, pass);
+          const displayName = nameInput.value.trim() || email.split("@")[0];
+          await cred.user.updateProfile({ displayName });
+          await saveUserDoc({ ...cred.user, displayName });
+        } else {
+          await auth.signInWithEmailAndPassword(email, pass);
+        }
+      } catch (err) {
+        authErr.textContent = err.message;
+      }
+    };
+
+    document.getElementById("logoutBtn").onclick = () => auth.signOut();
+
+    async function saveUserDoc(user) {
+      await db.collection("users").doc(user.uid).set({
+        uid: user.uid,
+        name: user.displayName || (user.email ? user.email.split("@")[0] : "User"),
+        photoURL: user.photoURL || "",
+        lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
     }
-    say("authMsg",err(ex));
-  }finally{
-    $("googleLoginBtn").disabled=false;
-  }
-};
 
-auth && auth.getRedirectResult().then(res=>{if(res&&res.user)ensureUserProfile(res.user);}).catch(ex=>say("authMsg",err(ex)));
-auth && auth.onAuthStateChanged(async user=>{
-  cleanupListeners();
-  if(!user){me=null;isAdmin=false;$("app").classList.add("hidden");$("auth").classList.remove("hidden");$("logout").classList.add("hidden");return;}
-  me=user;
-  try{
-    await ensureUserProfile(user);
-    const token=await user.getIdTokenResult(true);
-    isAdmin=token.claims.admin===true;
-    $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
-    $("adminComposer").classList.toggle("hidden",!isAdmin);
-    loadMyProfile();loadUsers();loadFeed();
-  }catch(ex){
-    say("authMsg",err(ex));
-  }
-});
-$("logout").onclick=()=>auth.signOut();
+    function dmRoomId(a, b) {
+      return "dm_" + [a, b].sort().join("_");
+    }
 
-async function loadMyProfile(){
-  let s=await db.ref("users/"+me.uid).once("value"),v=s.val()||{};
-  const name=v.username||"Anggota";
-  say("welcome","Halo, "+name);say("myName",name);
-  $("roleBadge").innerHTML=isAdmin?'<span class="admin">ADMIN</span>':"";
-  $("myAvatarFallback").textContent=name.slice(0,1).toUpperCase();
-  if(v.photo){$("myPhoto").src=v.photo;$("myPhoto").classList.remove("hidden");$("myAvatarFallback").classList.add("hidden");}
-  else{$("myPhoto").classList.add("hidden");$("myAvatarFallback").classList.remove("hidden");}
-  say("myFollowers",(v.followers||0)+" followers");
-}
-async function loadUsers(){usersRef=db.ref("users");usersRef.on("value",snap=>{usersCache=snap.val()||{};renderUsers();});}
-function renderUsers(){
-  if(!me)return;
-  let q=$("userSearch").value.toLowerCase();
-  let entries=Object.entries(usersCache).filter(([id,u])=>id!==me.uid&&(u.username||"").toLowerCase().includes(q));
-  $("usersList").innerHTML=entries.length?entries.map(([id,u])=>`<div class="user ${chatWith===id?"active":""}" data-id="${safe(id)}">${avatarHtml(u.photo,u.username)}<div class="meta"><b>${safe(u.username||"Anggota")}</b><span class="small muted">${u.followers||0} followers</span></div></div>`).join(""):'<p class="muted">Belum ada anggota lain.</p>';
-  document.querySelectorAll(".user[data-id]").forEach(el=>el.onclick=()=>openChat(el.dataset.id));
-}
-$("userSearch").oninput=renderUsers;
+    function switchView(viewName, roomId = activeRoom, title = "Chat Umum") {
+      document.getElementById("chatView").classList.toggle("active", viewName === "chat");
+      document.getElementById("postsView").classList.toggle("active", viewName === "posts");
+      document.querySelectorAll(".nav-item").forEach(el => {
+        const match = viewName === "posts"
+          ? el.dataset.view === "posts"
+          : el.dataset.view === "chat" && el.dataset.room === roomId;
+        el.classList.toggle("active", match);
+      });
 
-async function openChat(id){
-  chatWith=id;let u=usersCache[id]||{};
-  say("chatTitle",u.username||"Anggota");say("chatSub","Chat pribadi");
-  $("chatAvatar").textContent=(u.username||"?")[0].toUpperCase();
-  if(chatRef)chatRef.off();
-  chatRef=db.ref("messages/"+roomId(me.uid,id)).limitToLast(100);
-  chatRef.on("value",s=>{
-    let vals=s.val()||{};
-    $("messages").innerHTML=Object.values(vals).map(m=>`<div class="bubble ${m.from===me.uid?"mine":""}">${m.photo?`<img src="${safe(m.photo)}" alt="Foto pesan">`:""}${safe(m.text||"")}<div class="small muted">${m.createdAt?new Date(m.createdAt).toLocaleString("id-ID"):""}</div></div>`).join("");
-    $("messages").scrollTop=$("messages").scrollHeight;
-  });
-  renderUsers();
-}
-async function sendMessage(text,photo=""){if(!chatWith)return alert("Pilih anggota terlebih dahulu.");await db.ref("messages/"+roomId(me.uid,chatWith)).push({from:me.uid,to:chatWith,text,photo,createdAt:firebase.database.ServerValue.TIMESTAMP});}
-$("chatForm").onsubmit=async e=>{e.preventDefault();let t=$("chatText").value.trim();if(!t)return;try{await sendMessage(t);$("chatText").value="";}catch(e){alert(err(e));}};
-async function upload(file,path){if(!file)return "";if(!file.type.startsWith("image/")||file.size>5*1024*1024)throw Error("Pilih foto maksimal 5 MB.");let ref=storage.ref(path);await ref.put(file);return ref.getDownloadURL();}
-$("chatPhoto").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(!chatWith)throw Error("Pilih anggota terlebih dahulu.");let url=await upload(f,"chat/"+roomId(me.uid,chatWith)+"/"+Date.now()+"_"+f.name.replace(/[^a-z0-9.]/gi,"_"));await sendMessage("",url);}catch(x){alert(err(x));}e.target.value="";};
-$("profilePhoto").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let url=await upload(f,"profiles/"+me.uid+"/profile");await db.ref("users/"+me.uid+"/photo").set(url);loadMyProfile();}catch(x){alert(err(x));}};
-$("profileBtn").onclick=()=>{let n=usersCache[me.uid]?.username||"";let next=prompt("Username baru (opsional):",n);if(next&&next!==n)alert("Untuk menjaga konsistensi login, perubahan username perlu dibuat melalui pengaturan akun Firebase. Foto profil bisa diganti di bagian Profil saya.");};
+      if (viewName === "chat") {
+        activeRoom = roomId;
+        document.getElementById("chatTitle").textContent = title;
+        subscribeMessages();
+      } else {
+        subscribePosts();
+      }
+    }
 
-function syncCommentListeners(postIds){
-  const activeSet = new Set(postIds);
-  commentRefs.forEach((ref, id)=>{
-    if(!activeSet.has(id)){ref.off();commentRefs.delete(id);}
-  });
-  postIds.forEach(id=>{
-    if(commentRefs.has(id))return;
-    const ref = db.ref("comments/"+id).limitToLast(20);
-    ref.on("value",cs=>{
-      let arr=Object.values(cs.val()||{});
-      let el=$("comments-"+id);
-      if(el)el.innerHTML=arr.map(c=>`<div class="comment small"><b>${safe(c.username)}:</b> ${safe(c.text)}</div>`).join("");
+    document.querySelector('[data-room="global"]').onclick = () => switchView("chat", "global", "Chat Umum");
+    document.querySelector('[data-view="posts"]').onclick = () => switchView("posts");
+
+    function subscribeUsers() {
+      if (unsubUsers) unsubUsers();
+      unsubUsers = db.collection("users").onSnapshot(snap => {
+        const list = document.getElementById("userList");
+        list.innerHTML = "";
+        snap.forEach(doc => {
+          const u = doc.data();
+          if (!me || u.uid === me.uid) return;
+          const roomId = dmRoomId(me.uid, u.uid);
+          const item = document.createElement("div");
+          item.className = "nav-item" + (activeRoom === roomId && document.getElementById("chatView").classList.contains("active") ? " active" : "");
+          item.dataset.view = "chat";
+          item.dataset.room = roomId;
+          item.innerHTML = `
+            <img src="${u.photoURL || "https://via.placeholder.com/30"}" alt="" />
+            <div>
+              <div style="font-size:13px; font-weight:600;">${escapeHtml(u.name || "User")}</div>
+              <div style="font-size:11px; color:#94a3b8;">${escapeHtml((u.uid || "").slice(0, 8))}</div>
+            </div>
+          `;
+          item.onclick = () => switchView("chat", roomId, u.name || "User");
+          list.appendChild(item);
+        });
+      });
+    }
+
+    function subscribeMessages() {
+      if (unsubMsgs) unsubMsgs();
+      const ref = activeRoom === "global"
+        ? db.collection("messages").orderBy("createdAt", "asc").limit(100)
+        : db.collection("dms").doc(activeRoom).collection("messages").orderBy("createdAt", "asc").limit(100);
+
+      unsubMsgs = ref.onSnapshot(snap => {
+        const box = document.getElementById("messages");
+        box.innerHTML = "";
+        snap.forEach(doc => {
+          const m = doc.data();
+          const div = document.createElement("div");
+          div.className = "msg" + (m.senderUid === me.uid ? " me" : "");
+          div.innerHTML = `<div class="meta">${escapeHtml(m.senderName || m.senderUid)}</div><div>${escapeHtml(m.text || "")}</div>`;
+          box.appendChild(div);
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    document.getElementById("sendForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("msgInput");
+      const text = input.value.trim();
+      if (!text || !me) return;
+      input.value = "";
+      const payload = {
+        text,
+        senderUid: me.uid,
+        senderName: me.displayName || me.email || "User",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      if (activeRoom === "global") {
+        await db.collection("messages").add(payload);
+      } else {
+        await db.collection("dms").doc(activeRoom).collection("messages").add(payload);
+      }
+    };
+
+    function subscribePosts() {
+      if (unsubPosts) unsubPosts();
+      unsubPosts = db.collection("posts").orderBy("createdAt", "desc").limit(50).onSnapshot(snap => {
+        const list = document.getElementById("postsList");
+        list.innerHTML = "";
+        snap.forEach(doc => {
+          const p = doc.data();
+          const likes = Array.isArray(p.likes) ? p.likes : [];
+          const liked = me && likes.includes(me.uid);
+          const card = document.createElement("div");
+          card.className = "post-card";
+          card.innerHTML = `
+            <div class="meta"><strong>${escapeHtml(p.authorName || "User")}</strong> · ${escapeHtml((p.authorUid || "").slice(0, 8))}</div>
+            <div>${escapeHtml(p.text || "")}</div>
+            ${p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}" alt="" />` : ""}
+            <div style="margin-top:10px;">
+              <button class="btn-ghost btn-small" data-id="${doc.id}">${liked ? "♥" : "♡"} Suka (${likes.length})</button>
+            </div>
+          `;
+          card.querySelector("button").onclick = () => toggleLike(doc.id, likes);
+          list.appendChild(card);
+        });
+      });
+    }
+
+    async function toggleLike(postId, likes) {
+      if (!me) return;
+      const ref = db.collection("posts").doc(postId);
+      const next = likes.includes(me.uid)
+        ? firebase.firestore.FieldValue.arrayRemove(me.uid)
+        : firebase.firestore.FieldValue.arrayUnion(me.uid);
+      await ref.update({ likes: next });
+    }
+
+    document.getElementById("postForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!me) return;
+      const textEl = document.getElementById("postText");
+      const imgEl = document.getElementById("postImageUrl");
+      const text = textEl.value.trim();
+      const imageUrl = imgEl.value.trim();
+      if (!text) return;
+
+      await db.collection("posts").add({
+        text,
+        imageUrl,
+        authorUid: me.uid,
+        authorName: me.displayName || me.email || "User",
+        likes: [],
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      textEl.value = "";
+      imgEl.value = "";
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    auth.onAuthStateChanged(async (user) => {
+      me = user;
+      if (!user) {
+        authScreen.style.display = "grid";
+        appScreen.style.display = "none";
+        userBar.style.display = "none";
+        return;
+      }
+
+      authScreen.style.display = "none";
+      appScreen.style.display = "grid";
+      userBar.style.display = "flex";
+      document.getElementById("meText").textContent = `${user.displayName || user.email || "User"} (${user.uid.slice(0, 6)})`;
+
+      await saveUserDoc(user);
+      subscribeUsers();
+      switchView("chat", "global", "Chat Umum");
     });
-    commentRefs.set(id, ref);
-  });
-}
-
-async function loadFeed(){
-  postsRef=db.ref("posts").limitToLast(50);
-  postsRef.on("value",s=>{
-    let posts=Object.entries(s.val()||{}).reverse();
-    $("feed").innerHTML=posts.length?posts.map(([id,p])=>`<article class="post"><div class="posthead">${avatarHtml(usersCache[p.uid]?.photo,usersCache[p.uid]?.username)}<div><b>${safe(p.author||"Admin")}</b> <span class="admin">ADMIN</span><div class="small muted">${p.createdAt?new Date(p.createdAt).toLocaleString("id-ID"):""}</div></div></div><p>${safe(p.text||"")}</p>${p.photo?`<img class="media" src="${safe(p.photo)}" alt="Foto postingan">`:""}<div class="post-actions"><button class="ghost" data-like="${safe(id)}">👍 <span id="likes-${safe(id)}">${p.likes||0}</span></button><span class="small muted">Suka</span>${isAdmin?`<button class="ghost" data-setlike="${safe(id)}">Atur like</button><button class="ghost" data-setfollowers="${safe(id)}">Atur followers saya</button>`:""}</div><div id="comments-${safe(id)}"></div><form class="row commentform" data-comment="${safe(id)}"><input class="field" style="margin:5px 0" name="comment" placeholder="Tulis komentar…" maxlength="500"><button>Komentar</button></form></article>`).join(""):'<p class="muted">Belum ada postingan.</p>';
-    document.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>likePost(b.dataset.like));
-    document.querySelectorAll("[data-setlike]").forEach(b=>b.onclick=()=>setLikes(b.dataset.setlike));
-    document.querySelectorAll("[data-setfollowers]").forEach(b=>b.onclick=setFollowers);
-    document.querySelectorAll(".commentform").forEach(f=>f.onsubmit=async e=>{e.preventDefault();let v=f.comment.value.trim();if(v){await db.ref("comments/"+f.dataset.comment).push({uid:me.uid,username:usersCache[me.uid]?.username||"Anggota",text:v,createdAt:firebase.database.ServerValue.TIMESTAMP});f.reset();}});
-    syncCommentListeners(posts.map(([id])=>id));
-  });
-}
-async function likePost(id){let r=db.ref("postLikes/"+id+"/"+me.uid);let s=await r.once("value");if(s.exists())await r.remove();else await r.set(true);let count=(await db.ref("postLikes/"+id).once("value")).numChildren();await db.ref("posts/"+id+"/likes").set(count);}
-async function setLikes(id){if(!isAdmin)return;let n=Number(prompt("Jumlah like yang ingin ditampilkan:","0"));if(Number.isInteger(n)&&n>=0&&n<=1000000)await db.ref("posts/"+id+"/likes").set(n);}
-async function setFollowers(){if(!isAdmin)return;let n=Number(prompt("Atur jumlah followers akun admin:","0"));if(Number.isInteger(n)&&n>=0&&n<=1000000){await db.ref("users/"+me.uid+"/followers").set(n);loadMyProfile();}}
-$("publish").onclick=async()=>{if(!isAdmin)return;let text=$("postText").value.trim(),f=$("postPhoto").files[0];if(!text&&!f)return alert("Tulis postingan atau pilih foto.");try{let photo=f?await upload(f,"posts/"+me.uid+"/"+Date.now()):"";await db.ref("posts").push({uid:me.uid,author:usersCache[me.uid]?.username||"Admin",text,photo,likes:0,createdAt:firebase.database.ServerValue.TIMESTAMP});$("postText").value="";$("postPhoto").value="";}catch(e){alert(err(e));}};
-</script>
+  </script>
 </body>
 </html>
